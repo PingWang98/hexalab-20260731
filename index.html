@@ -132,32 +132,11 @@
           </div>
         </div>
 
-    <details class="reroll-box"><summary id="rerollTitle">刷新预测（测试功能，点击展开）</summary>
-      <h2>英雄海克斯 · 要不要刷新？</h2>
-      <p id="rrCoverage">覆盖热门前十及全分段胜率超过 50% 的英雄（排除艾希）。</p>
-      <p>选择当前显示的三个同色海克斯，系统以其中胜率最高者作为比较基准。</p>
-      <div class="reroll-fields">
-        <label>选择英雄（按出场热度排序）<select id="rrHero" disabled></select></label>
-        <label>当前海克斯 1<select id="rrCard" disabled></select></label><label>当前海克斯 2<select id="rrCard2" disabled></select></label><label>当前海克斯 3<select id="rrCard3" disabled></select></label>
-        <label>剩余刷新机会<input id="rrCount" type="number" min="0" max="10" step="1" value="3"></label>
-      </div>
-      <h3>本局已出现 · 海克斯排除池</h3>
-      <p>出现过的海克斯不再参与预测。勾选已见过的项目（包括当前其他候选）；当前海克斯自动排除。切换颜色保留勾选，切换英雄清空。</p>
-      <button id="rrClear" type="button">清空手动排除</button>
-      <div id="rrSeen" class="reroll-seen"></div>
-      <p id="rrPoolInfo"></p>
-      <div id="rrResult" class="reroll-result" role="status" aria-live="polite">正在加载刷新模型…</div>
-      <p id="rrDetail"></p>
-      <p id="rrModelInfo"></p>
-      <details><summary>查看基础概率与排除后的刷新池</summary><p>基础概率是该英雄、同颜色、已知候选池中的单槽估计。排除后按剩余权重重新归一化；每次刷新继续移除已抽到的海克斯。</p><div class="table-responsive"><table class="data-table"><thead><tr><th>海克斯</th><th>基础估计</th><th>排除后估计</th><th>状态</th></tr></thead><tbody id="rrPoolTable"></tbody></table></div></details>
-      <details><summary>“是／否”如何判断？</summary><p>“是”表示模型估计用完次数后，至少遇到一个更好海克斯的机会超过 50%；“否”表示未超过。不是一定能或一定不能。每次机会按刷新一个候选、保持同颜色、已出现的不重复计算。默认 3 次。</p><p>“更好”按平滑后的组合胜率衡量，不代表因果收益或特定出装适配。英雄范围为全体胜率严格超过 50% 的英雄，并保留热门前十，排除艾希。预测采用页面标注的分段数据及历史九英雄拟合系数；系数未在本版本重新验证，新增英雄也未逐一通过实测验证。仅覆盖数据库有记录的组合，未知资格及特殊规则可能影响结果。</p></details>
-    </details>
       </main>
     </div>
   </div>
 
   <script src="traps.js"></script>
   <script src="app.js"></script>
-  <script src="reroll.js"></script>
 </body>
 </html>
